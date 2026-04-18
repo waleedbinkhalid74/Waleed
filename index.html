@@ -14,12 +14,17 @@
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">Waleed</div>
-            <ul class="nav-menu">
-                <li><a href="#about">about</a></li>
-                <li><a href="#projects">projects</a></li>
-                <li><a href="#skills">skills</a></li>
-                <li><a href="#contact">contact</a></li>
-            </ul>
+            <div class="nav-controls">
+                <ul class="nav-menu">
+                    <li><a href="#about">about</a></li>
+                    <li><a href="#projects">projects</a></li>
+                    <li><a href="#skills">skills</a></li>
+                    <li><a href="#contact">contact</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -150,7 +155,6 @@
     <section id="contact" class="section">
         <div class="container">
             <h2>Contact</h2>
-            <p class="contact-intro">Feel free to reach out!</p>
             <div class="contact-links">
                 <a href="mailto:waleed.binkhalid@hotmail.com" class="contact-link">email</a>
                 <a href="https://github.com/waleedbinkhalid74" class="contact-link">github</a>
@@ -165,6 +169,39 @@
             <p>&copy; Waleed Bin Khalid. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon');
+        const htmlElement = document.documentElement;
+        const body = document.body;
+
+        // Check for saved theme preference or default to light theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+
+        // Set initial theme
+        if (currentTheme === 'light') {
+            body.classList.add('light-theme');
+            themeIcon.textContent = '☀️';
+        } else {
+            body.classList.remove('light-theme');
+            themeIcon.textContent = '🌙';
+        }
+
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', function () {
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '🌙';
+            } else {
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '☀️';
+            }
+        });
+    </script>
 </body>
 
 </html>
