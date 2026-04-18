@@ -28,10 +28,10 @@ A professional, minimalist portfolio website designed for C++ developers and sof
    ```bash
    # Using Python 3
    python -m http.server 8000
-   
+
    # Using Python 2
    python -m SimpleHTTPServer 8000
-   
+
    # Using Node.js (http-server)
    npx http-server
    ```

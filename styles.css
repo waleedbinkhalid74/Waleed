@@ -3,12 +3,15 @@
    =========================== */
 
 :root {
-    --primary-color: #1e1e1e;
-    --secondary-color: #2d2d2d;
-    --accent-color: #0066cc;
-    --text-primary: #ffffff;
-    --text-secondary: #b0b0b0;
-    --border-color: #404040;
+    --primary-color: #0d1117;
+    --secondary-color: #161b22;
+    --accent-color: #58a6ff;
+    --accent-orange: #d29922;
+    --accent-green: #3fb950;
+    --accent-red: #ff7b72;
+    --text-primary: #c9d1d9;
+    --text-secondary: #8b949e;
+    --border-color: #30363d;
     --transition: all 0.3s ease;
 }
 
@@ -23,11 +26,12 @@ html {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: Consolas, 'Courier New', monospace;
     background-color: var(--primary-color);
     color: var(--text-primary);
     line-height: 1.6;
     font-size: 16px;
+    letter-spacing: 0.3px;
 }
 
 .container {
@@ -57,8 +61,8 @@ body {
 }
 
 .nav-brand {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 400;
     color: var(--accent-color);
     letter-spacing: 0.5px;
 }
@@ -72,13 +76,14 @@ body {
 .nav-menu a {
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14px;
     transition: var(--transition);
     position: relative;
+    font-weight: 400;
 }
 
 .nav-menu a:hover {
-    color: var(--accent-color);
+    color: var(--accent-green);
 }
 
 .nav-menu a::after {
@@ -87,8 +92,8 @@ body {
     bottom: -4px;
     left: 0;
     width: 0;
-    height: 2px;
-    background-color: var(--accent-color);
+    height: 1px;
+    background-color: var(--accent-green);
     transition: width 0.3s ease;
 }
 
@@ -103,25 +108,22 @@ body {
 .hero {
     padding: 120px 0;
     text-align: center;
-    background: linear-gradient(135deg, 
-        rgba(0, 102, 204, 0.05) 0%, 
-        rgba(45, 45, 45, 0) 100%);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.hero h1 {
-    font-size: 56px;
-    font-weight: 700;
+    background: linear-gradient(135deg,
+        rgba(88, 166, 255, 0.03) 0%, 
+        rgba(22, 27, 34, 0) 100%);
+    font-size: 54px;
+    font-weight: 400;
     margin-bottom: 12px;
-    letter-spacing: -1px;
+    letter-spacing: 0px;
     line-height: 1.2;
+    color: var(--accent-color);
 }
 
 .hero .subtitle {
-    font-size: 24px;
-    color: var(--accent-color);
+    font-size: 20px;
+    color: var(--accent-orange);
     margin-bottom: 16px;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .hero .tagline {
@@ -141,22 +143,25 @@ body {
 }
 
 .section h2 {
-    font-size: 36px;
-    font-weight: 700;
+    font-size: 32px;
+    font-weight: 400;
     margin-bottom: 48px;
-    letter-spacing: -0.5px;
+    letter-spacing: 0px;
     position: relative;
     display: inline-block;
+    color: var(--accent-color);
+}
+
+.section h2::before {
+    content: '{ ';
+    color: var(--text-secondary);
+    margin-right: 4px;
 }
 
 .section h2::after {
-    content: '';
-    position: absolute;
-    bottom: -12px;
-    left: 0;
-    width: 40px;
-    height: 3px;
-    background-color: var(--accent-color);
+    content: ' }';
+    color: var(--text-secondary);
+    margin-left: 4px;
 }
 
 .section p {
@@ -190,23 +195,25 @@ body {
     background-color: var(--secondary-color);
     border: 1px solid var(--border-color);
     padding: 32px;
-    border-radius: 8px;
+    border-radius: 0px;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
+    font-family: Consolas, 'Courier New', monospace;
 }
 
 .project-card:hover {
     border-color: var(--accent-color);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(0, 102, 204, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(88, 166, 255, 0.08);
+    background-color: rgba(88, 166, 255, 0.02);
 }
 
 .project-card h3 {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 400;
     margin-bottom: 12px;
-    color: var(--text-primary);
+    color: var(--accent-orange);
 }
 
 .project-description {
@@ -226,25 +233,29 @@ body {
 
 .tag {
     display: inline-block;
-    background-color: rgba(0, 102, 204, 0.15);
+    background-color: rgba(88, 166, 255, 0.12);
     color: var(--accent-color);
     padding: 4px 12px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
+    border-radius: 0px;
+    font-size: 11px;
+    font-weight: 400;
+    border: 1px solid rgba(88, 166, 255, 0.2);
+    font-family: Consolas, 'Courier New', monospace;
+    letter-spacing: 0.5px;
 }
 
 .project-link {
-    color: var(--accent-color);
+    color: var(--accent-green);
     text-decoration: none;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     transition: var(--transition);
     align-self: flex-start;
 }
 
 .project-link:hover {
-    margin-left: 6px;
+    margin-left: 4px;
+    color: var(--accent-orange);
 }
 
 /* ===========================
@@ -259,10 +270,11 @@ body {
 }
 
 .skill-category h3 {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 400;
     margin-bottom: 16px;
-    color: var(--accent-color);
+    color: var(--accent-orange);
+    font-family: Consolas, 'Courier New', monospace;
 }
 
 .skill-category ul {
@@ -272,16 +284,18 @@ body {
 .skill-category li {
     color: var(--text-secondary);
     padding: 8px 0;
-    font-size: 15px;
+    font-size: 14px;
     display: flex;
     align-items: center;
+    font-family: Consolas, 'Courier New', monospace;
 }
 
 .skill-category li::before {
-    content: '▸';
-    color: var(--accent-color);
-    margin-right: 12px;
-    font-size: 18px;
+    content: '> ';
+    color: var(--accent-green);
+    margin-right: 8px;
+    font-size: 14px;
+    font-weight: 400;
 }
 
 /* ===========================
@@ -308,18 +322,20 @@ body {
 .contact-link {
     display: inline-block;
     padding: 12px 28px;
-    border: 1.5px solid var(--accent-color);
+    border: 1px solid var(--accent-color);
     color: var(--accent-color);
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 0px;
     transition: var(--transition);
-    font-weight: 500;
-    font-size: 15px;
+    font-weight: 400;
+    font-size: 14px;
+    font-family: Consolas, 'Courier New', monospace;
+    background-color: rgba(88, 166, 255, 0.05);
 }
 
 .contact-link:hover {
-    background-color: var(--accent-color);
-    color: var(--primary-color);
+    background-color: rgba(88, 166, 255, 0.15);
+    box-shadow: 0 0 16px rgba(88, 166, 255, 0.1);
 }
 
 /* ===========================
@@ -335,8 +351,10 @@ body {
 
 .footer p {
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: 13px;
     margin: 0;
+    font-family: Consolas, 'Courier New', monospace;
+    letter-spacing: 0.3px;
 }
 
 /* ===========================
