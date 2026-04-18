@@ -4,9 +4,10 @@ A professional, minimalist portfolio website designed for C++ developers and sof
 
 ## Features
 
-- **Clean & Modern Design**: Sober aesthetics suitable for technical professionals
+- **Clean & Modern Design**: Sober code-editor aesthetics suitable for technical professionals
+- **Light/Dark Theme Toggle**: Configurable theme with localStorage persistence
 - **Responsive Layout**: Works seamlessly on desktop, tablet, and mobile devices
-- **GitHub Pages Ready**: Easy deployment via GitHub Pages
+- **Automated GitHub Pages Deployment**: Automatic CI/CD with GitHub Actions
 - **No Dependencies**: Pure HTML and CSS (no build tools required)
 - **Professional Sections**:
   - About
@@ -57,39 +58,47 @@ Replace all `XXXXXXX` placeholders in:
 
 ## Deploying to GitHub Pages
 
-### Method 1: Using `main` branch
+**Automated Deployment with GitHub Actions** ✨
 
-1. Push your repository to GitHub:
+This project includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that automatically deploys your site to GitHub Pages whenever you push to the `main` or `master` branch.
+
+### Quick Setup
+
+1. Create a repository on GitHub
+2. Push your code:
    ```bash
-   git remote add origin https://github.com/XXXXXXX/XXXXXXX.git
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
    git branch -M main
    git push -u origin main
    ```
 
-2. Go to **Settings** → **Pages**
-3. Under "Source", select `main` branch
-4. Your site will be published at `https://XXXXXXX.github.io/XXXXXXX`
+3. Enable GitHub Pages in Settings:
+   - Go to **Settings** → **Pages**
+   - Select **Deploy from a branch**
+   - Branch: `main`, Folder: `/ (root)`
+   - Click **Save**
 
-### Method 2: Using custom domain (optional)
+4. GitHub Actions will automatically deploy your site!
 
-1. Create a `CNAME` file in the root with your domain:
-   ```
-   example.com
-   ```
+Your site will be live at: `https://YOUR_USERNAME.github.io/YOUR_REPO_NAME`
 
-2. Configure your domain's DNS settings to point to GitHub Pages
-3. Your site will be hosted at your custom domain
+### Detailed Deployment Guide
+
+For complete setup instructions, including custom domain configuration and troubleshooting, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Project Structure
 
 ```
 .
-├── index.html          # Main HTML file
-├── styles.css          # Styling (responsive design included)
-├── .gitignore          # Git ignore rules
-├── README.md           # This file
-├── CNAME               # Custom domain (optional)
-└── assets/             # (Optional) For images, documents, etc.
+├── index.html                  # Main HTML file
+├── styles.css                  # Styling (responsive design included)
+├── .gitignore                  # Git ignore rules
+├── README.md                   # This file
+├── DEPLOYMENT.md               # Detailed deployment guide
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # GitHub Actions workflow for auto-deployment
+└── assets/                     # (Optional) For images, documents, etc.
     ├── images/
     ├── cv.pdf
     └── resume.pdf
